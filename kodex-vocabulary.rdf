@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  KoDEX (Korean Old Document Extended Schema) Ontology
+  Version: 1.0
+  Creator: 신은선 (SHIN Eunseon), Academy of Korean Studies
+  Repository: https://github.com/SHINEUNSUN1027/kodex-ontology
+  Namespace: https://w3id.org/kodex/
+
+  Omeka-S 어휘 등록 정보:
+    - 네임스페이스 URI : https://w3id.org/kodex/
+    - 접두사(Prefix)   : kodex
+    - 레이블           : KoDEX
+-->
+<rdf:RDF
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+  xmlns:bf="http://id.loc.gov/ontologies/bibframe/"
+  xmlns:foaf="http://xmlns.com/foaf/0.1/"
+  xmlns:kodex="https://w3id.org/kodex/"
+  xml:base="https://w3id.org/kodex/">
+
+  <!-- ============================================================ -->
+  <!-- 온톨로지 선언                                                  -->
+  <!-- ============================================================ -->
+  <owl:Ontology rdf:about="https://w3id.org/kodex/">
+    <rdfs:label xml:lang="ko">KoDEX: Korean Old Document Extended Schema</rdfs:label>
+    <rdfs:label xml:lang="en">KoDEX: Korean Old Document Extended Schema</rdfs:label>
+    <rdfs:comment xml:lang="ko">한국 고문헌 메타데이터의 시맨틱 표준화를 위한 RDF 기반 온톨로지. BIBFRAME 2.0을 주축으로 SKOS·FOAF·CIDOC-CRM 보완 어휘를 활용하는 혼합 설계 방식 채택.</rdfs:comment>
+    <rdfs:comment xml:lang="en">RDF-based ontology for semantic standardization of Korean classical document metadata. Uses BIBFRAME 2.0 as core vocabulary with SKOS, FOAF, and CIDOC-CRM as supplementary vocabularies.</rdfs:comment>
+    <dcterms:creator>신은선 (SHIN Eunseon), Academy of Korean Studies</dcterms:creator>
+    <owl:versionInfo>1.0</owl:versionInfo>
+    <rdfs:seeAlso rdf:resource="https://github.com/SHINEUNSUN1027/kodex-ontology"/>
+  </owl:Ontology>
+
+
+  <!-- ============================================================ -->
+  <!-- 클래스 (Classes)                                              -->
+  <!-- ============================================================ -->
+
+  <!-- ─── 서지 개체 클래스 ─── -->
+
+  <owl:Class rdf:about="https://w3id.org/kodex/ClassicalWork">
+    <rdfs:label xml:lang="ko">고문헌 저작</rdfs:label>
+    <rdfs:label xml:lang="en">Classical Work</rdfs:label>
+    <rdfs:comment xml:lang="ko">고문헌 저작의 개념적 내용을 표현하는 클래스. BIBFRAME bf:Work의 하위 클래스. 저작자·저술 시기·주제·이본 관계 등 저작 수준 정보를 기술.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Represents the conceptual content of a classical document work. Subclass of BIBFRAME bf:Work.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://id.loc.gov/ontologies/bibframe/Work"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://w3id.org/kodex/Edition">
+    <rdfs:label xml:lang="ko">판본</rdfs:label>
+    <rdfs:label xml:lang="en">Edition</rdfs:label>
+    <rdfs:comment xml:lang="ko">목판본·금속활자본·필사본 등 특정 판본을 표현하는 클래스. BIBFRAME bf:Instance의 하위 클래스. KORMARC 250 $a 판종류코드에 대응.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Represents a specific edition of a classical work (woodblock, metal type, manuscript, etc.). Subclass of BIBFRAME bf:Instance. Corresponds to KORMARC 250 $a.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://id.loc.gov/ontologies/bibframe/Instance"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://w3id.org/kodex/HoldingItem">
+    <rdfs:label xml:lang="ko">소장본</rdfs:label>
+    <rdfs:label xml:lang="en">Holding Item</rdfs:label>
+    <rdfs:comment xml:lang="ko">특정 기관이 소장하는 실물 자료를 표현하는 클래스. BIBFRAME bf:Item의 하위 클래스. 소장 기관·청구기호·디지털화 여부 등 소장본 수준 정보를 기술.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Represents a physical copy held by a specific institution. Subclass of BIBFRAME bf:Item.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://id.loc.gov/ontologies/bibframe/Item"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://w3id.org/kodex/PhysicalDescription">
+    <rdfs:label xml:lang="ko">물리 기술</rdfs:label>
+    <rdfs:label xml:lang="en">Physical Description</rdfs:label>
+    <rdfs:comment xml:lang="ko">광곽·어미·판구·계선·행자수 등 고문헌의 물리적 특징을 구조화하여 표현하는 클래스. KORMARC 300 $b 형태코드 대응. kodex:HoldingItem에서 kodex:hasPhysicalDescription 속성으로 연결.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Structured representation of the physical characteristics of a classical document (border frames, fish-tail ornaments, page borders, ruling lines, etc.). Corresponds to KORMARC 300 $b.</rdfs:comment>
+  </owl:Class>
+
+  <!-- ─── 에이전트 클래스 ─── -->
+
+  <owl:Class rdf:about="https://w3id.org/kodex/Person">
+    <rdfs:label xml:lang="ko">인물</rdfs:label>
+    <rdfs:label xml:lang="en">Person</rdfs:label>
+    <rdfs:comment xml:lang="ko">고문헌과 관련된 인물(저자·편자·주석자·역자·필사자·교감자·간행자 등)을 표현하는 클래스. foaf:Person의 하위 클래스. 이칭·호 등 이표기는 schema:alternateName으로 관리.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Represents persons associated with a classical document (author, editor, annotator, copyist, collator, publisher, etc.). Subclass of foaf:Person.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://w3id.org/kodex/Organization">
+    <rdfs:label xml:lang="ko">단체·기관</rdfs:label>
+    <rdfs:label xml:lang="en">Organization</rdfs:label>
+    <rdfs:comment xml:lang="ko">간행처·소장 기관 등 단체를 표현하는 클래스. foaf:Organization의 하위 클래스. 사찰·서원·관아·문중 등 다양한 유형 포괄.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Represents organizations associated with a classical document (publisher, holding institution, temple, seowon, government office, clan, etc.). Subclass of foaf:Organization.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Organization"/>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://w3id.org/kodex/RoleType">
+    <rdfs:label xml:lang="ko">역할 유형</rdfs:label>
+    <rdfs:label xml:lang="en">Role Type</rdfs:label>
+    <rdfs:comment xml:lang="ko">인물이나 단체가 수행한 역할 유형을 표현하는 SKOS 기반 통제 어휘 클래스. 교감자·판각자 등 MARC Relator에 없는 고문헌 특유 역할 포함.</rdfs:comment>
+    <rdfs:comment xml:lang="en">SKOS-based controlled vocabulary class for roles performed by persons or organizations. Includes roles specific to Korean classical documents not found in MARC Relator.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </owl:Class>
+
+  <!-- ─── 맥락 정보 클래스 ─── -->
+
+  <owl:Class rdf:about="https://w3id.org/kodex/PublicationEvent">
+    <rdfs:label xml:lang="ko">간행 사건</rdfs:label>
+    <rdfs:label xml:lang="en">Publication Event</rdfs:label>
+    <rdfs:comment xml:lang="ko">고문헌의 간행 사건을 표현하는 클래스. 간행 주체·장소·시기 외에 추정 연대(kodex:approximateDate)·연대 불확실성(kodex:dateUncertainty) 속성을 포함. CIDOC-CRM E12_Production 참조 설계.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Represents the publication event of a classical document. Includes approximate date and date uncertainty expressions for undated materials. Designed with reference to CIDOC-CRM E12_Production.</rdfs:comment>
+  </owl:Class>
+
+  <owl:Class rdf:about="https://w3id.org/kodex/Place">
+    <rdfs:label xml:lang="ko">장소</rdfs:label>
+    <rdfs:label xml:lang="en">Place</rdfs:label>
+    <rdfs:comment xml:lang="ko">간행지·소장지 등 장소 정보를 표현하는 클래스. BIBFRAME bf:Place의 하위 클래스. 조선시대 지명과 현대 지명의 대응은 skos:altLabel로 표현.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Represents place information (place of publication, location of holding institution, etc.). Subclass of BIBFRAME bf:Place.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://id.loc.gov/ontologies/bibframe/Place"/>
+  </owl:Class>
+
+
+  <!-- ============================================================ -->
+  <!-- 객체 속성 (Object Properties)                                 -->
+  <!-- ============================================================ -->
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/kodex/hasVariant">
+    <rdfs:label xml:lang="ko">이본 관계</rdfs:label>
+    <rdfs:label xml:lang="en">has Variant</rdfs:label>
+    <rdfs:comment xml:lang="ko">동일 저작의 복수 이본(異本) 관계를 표현.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/kodex/ClassicalWork"/>
+    <rdfs:range rdf:resource="https://w3id.org/kodex/ClassicalWork"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/kodex/hasEditionType">
+    <rdfs:label xml:lang="ko">판본 유형</rdfs:label>
+    <rdfs:label xml:lang="en">has Edition Type</rdfs:label>
+    <rdfs:comment xml:lang="ko">판본의 유형을 kodex:EditionTypeScheme SKOS 통제 어휘로 연결. KORMARC 250 $a 대응.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/kodex/Edition"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/kodex/hasPublicationEvent">
+    <rdfs:label xml:lang="ko">간행 사건 연결</rdfs:label>
+    <rdfs:label xml:lang="en">has Publication Event</rdfs:label>
+    <rdfs:comment xml:lang="ko">판본과 간행 사건 인스턴스를 연결.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/kodex/Edition"/>
+    <rdfs:range rdf:resource="https://w3id.org/kodex/PublicationEvent"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/kodex/hasPhysicalDescription">
+    <rdfs:label xml:lang="ko">물리 기술 연결</rdfs:label>
+    <rdfs:label xml:lang="en">has Physical Description</rdfs:label>
+    <rdfs:comment xml:lang="ko">소장본과 물리 기술 인스턴스를 연결.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/kodex/HoldingItem"/>
+    <rdfs:range rdf:resource="https://w3id.org/kodex/PhysicalDescription"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/kodex/hasRole">
+    <rdfs:label xml:lang="ko">역할 유형 연결</rdfs:label>
+    <rdfs:label xml:lang="en">has Role</rdfs:label>
+    <rdfs:comment xml:lang="ko">인물의 역할 유형을 kodex:RoleTypeScheme SKOS 통제 어휘로 연결.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/kodex/Person"/>
+    <rdfs:range rdf:resource="https://w3id.org/kodex/RoleType"/>
+  </owl:ObjectProperty>
+
+  <!-- 물리 기술 객체 속성 (KORMARC 300 $b 대응) -->
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/kodex/gwangwak">
+    <rdfs:label xml:lang="ko">광곽</rdfs:label>
+    <rdfs:label xml:lang="en">Border Frame</rdfs:label>
+    <rdfs:comment xml:lang="ko">광곽 유형(사주단변·사주쌍변·좌우쌍변 등). KORMARC 300 $b 코드 02 대응. kodex:GwangwakTypeScheme과 연결.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/kodex/PhysicalDescription"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/kodex/eomi">
+    <rdfs:label xml:lang="ko">어미</rdfs:label>
+    <rdfs:label xml:lang="en">Fish-tail Ornament</rdfs:label>
+    <rdfs:comment xml:lang="ko">어미 유형(상하향흑어미·상화문어미 등). KORMARC 300 $b 코드 08 대응. kodex:EomiTypeScheme과 연결.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/kodex/PhysicalDescription"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/kodex/panggu">
+    <rdfs:label xml:lang="ko">판구</rdfs:label>
+    <rdfs:label xml:lang="en">Page Border</rdfs:label>
+    <rdfs:comment xml:lang="ko">판구 유형(상하흑구·상하세구 등). KORMARC 300 $b 코드 07 대응. kodex:PangguTypeScheme과 연결.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/kodex/PhysicalDescription"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  </owl:ObjectProperty>
+
+  <!-- 에이전트 역할 객체 속성 -->
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/kodex/copyist">
+    <rdfs:label xml:lang="ko">필사자</rdfs:label>
+    <rdfs:label xml:lang="en">Copyist</rdfs:label>
+    <rdfs:comment xml:lang="ko">필사본의 필사자. MARC Relator 미대응 KoDEX 확장 속성.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/kodex/Edition"/>
+    <rdfs:range rdf:resource="https://w3id.org/kodex/Person"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/kodex/collator">
+    <rdfs:label xml:lang="ko">교감자</rdfs:label>
+    <rdfs:label xml:lang="en">Collator</rdfs:label>
+    <rdfs:comment xml:lang="ko">텍스트 교감 담당자. MARC Relator 미대응 KoDEX 확장 속성.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/kodex/Edition"/>
+    <rdfs:range rdf:resource="https://w3id.org/kodex/Person"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/kodex/woodblockCarver">
+    <rdfs:label xml:lang="ko">판각자</rdfs:label>
+    <rdfs:label xml:lang="en">Woodblock Carver</rdfs:label>
+    <rdfs:comment xml:lang="ko">목판 판각 담당자. MARC Relator 미대응 KoDEX 확장 속성.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/kodex/PublicationEvent"/>
+    <rdfs:range rdf:resource="https://w3id.org/kodex/Person"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="https://w3id.org/kodex/publishedAt">
+    <rdfs:label xml:lang="ko">간행지</rdfs:label>
+    <rdfs:label xml:lang="en">Published At</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/kodex/PublicationEvent"/>
+    <rdfs:range rdf:resource="https://w3id.org/kodex/Place"/>
+  </owl:ObjectProperty>
+
+
+  <!-- ============================================================ -->
+  <!-- 데이터 속성 (Datatype Properties)                             -->
+  <!-- ============================================================ -->
+
+  <!-- 간행 사건 관련 -->
+
+  <owl:DatatypeProperty rdf:about="https://w3id.org/kodex/approximateDate">
+    <rdfs:label xml:lang="ko">추정 연대</rdfs:label>
+    <rdfs:label xml:lang="en">Approximate Date</rdfs:label>
+    <rdfs:comment xml:lang="ko">간행 연대가 불명확할 때 사용하는 자연어 추정 연대 기술. 예: "18세기 중엽 추정".</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/kodex/PublicationEvent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
+  </owl:DatatypeProperty>
+
+  <owl:DatatypeProperty rdf:about="https://w3id.org/kodex/dateUncertainty">
+    <rdfs:label xml:lang="ko">연대 불확실성 기술</rdfs:label>
+    <rdfs:label xml:lang="en">Date Uncertainty</rdfs:label>
+    <rdfs:comment xml:lang="ko">연대 추정 근거나 불확실성 사유를 기술. 예: "간기(刊記) 없음. 지질 및 서체 분석에 의한 추정."</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/kodex/PublicationEvent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
+  </owl:DatatypeProperty>
+
+  <!-- 저작 관련 -->
+
+  <owl:DatatypeProperty rdf:about="https://w3id.org/kodex/approximateCreator">
+    <rdfs:label xml:lang="ko">추정 저자</rdfs:label>
+    <rdfs:label xml:lang="en">Approximate Creator</rdfs:label>
+    <rdfs:comment xml:lang="ko">저자 미상 자료의 추정 저자 기술.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/kodex/ClassicalWork"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
+  </owl:DatatypeProperty>
+
+  <!-- 판본 관련 -->
+
+  <owl:DatatypeProperty rdf:about="https://w3id.org/kodex/variantType">
+    <rdfs:label xml:lang="ko">이본 유형</rdfs:label>
+    <rdfs:label xml:lang="en">Variant Type</rdfs:label>
+    <rdfs:comment xml:lang="ko">이본의 유형 또는 관계 성격을 기술.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/kodex/Edition"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
+  </owl:DatatypeProperty>
+
+  <!-- 물리 기술 데이터 속성 (KORMARC 300 $b 대응) -->
+
+  <owl:DatatypeProperty rdf:about="https://w3id.org/kodex/gyeseon">
+    <rdfs:label xml:lang="ko">계선</rdfs:label>
+    <rdfs:label xml:lang="en">Ruling Lines</rdfs:label>
+    <rdfs:comment xml:lang="ko">계선 유무 및 유형. KORMARC 300 $b 코드 04 대응. 예: "有界", "無界".</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/kodex/PhysicalDescription"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
+  </owl:DatatypeProperty>
+
+  <owl:DatatypeProperty rdf:about="https://w3id.org/kodex/haengsu">
+    <rdfs:label xml:lang="ko">행수</rdfs:label>
+    <rdfs:label xml:lang="en">Lines per Half Leaf</rdfs:label>
+    <rdfs:comment xml:lang="ko">반엽 행수. KORMARC 300 $b 코드 06 대응. xsd:integer 타입.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/kodex/PhysicalDescription"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </owl:DatatypeProperty>
+
+  <owl:DatatypeProperty rdf:about="https://w3id.org/kodex/jasu">
+    <rdfs:label xml:lang="ko">자수</rdfs:label>
+    <rdfs:label xml:lang="en">Characters per Line</rdfs:label>
+    <rdfs:comment xml:lang="ko">행당 자수. KORMARC 300 $b 코드 06 대응. xsd:integer 타입.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/kodex/PhysicalDescription"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </owl:DatatypeProperty>
+
+  <owl:DatatypeProperty rdf:about="https://w3id.org/kodex/jijeol">
+    <rdfs:label xml:lang="ko">지절</rdfs:label>
+    <rdfs:label xml:lang="en">Paper Folding Method</rdfs:label>
+    <rdfs:comment xml:lang="ko">지절(紙折) 방식. KORMARC 300 $b 대응. 예: "線裝", "蝴蝶裝".</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/kodex/PhysicalDescription"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
+  </owl:DatatypeProperty>
+
+  <owl:DatatypeProperty rdf:about="https://w3id.org/kodex/inbyeon">
+    <rdfs:label xml:lang="ko">인변 상태</rdfs:label>
+    <rdfs:label xml:lang="en">Print Border Condition</rdfs:label>
+    <rdfs:comment xml:lang="ko">인변(印邊) 상태 기술. KORMARC 300 $b 대응.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/kodex/PhysicalDescription"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
+  </owl:DatatypeProperty>
+
+  <owl:DatatypeProperty rdf:about="https://w3id.org/kodex/nakwan">
+    <rdfs:label xml:lang="ko">낙관 유무</rdfs:label>
+    <rdfs:label xml:lang="en">Seal Presence</rdfs:label>
+    <rdfs:comment xml:lang="ko">낙관(落款) 유무 기술. KORMARC 300 $b 대응.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/kodex/PhysicalDescription"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
+  </owl:DatatypeProperty>
+
+
+  <!-- ============================================================ -->
+  <!-- SKOS 통제 어휘 (Controlled Vocabularies)                      -->
+  <!-- ─ Omeka-S에서는 Custom Vocab 모듈 또는 별도 아이템으로 관리  ─ -->
+  <!-- ============================================================ -->
+
+  <!-- ─── 판본 유형 (EditionTypeScheme) ─── -->
+
+  <skos:ConceptScheme rdf:about="https://w3id.org/kodex/EditionTypeScheme">
+    <rdfs:label xml:lang="ko">판본 유형 통제 어휘</rdfs:label>
+    <rdfs:label xml:lang="en">Edition Type Controlled Vocabulary</rdfs:label>
+    <rdfs:comment xml:lang="ko">KORCIS 250 $a 판종류코드에 대응하는 판본 유형 통제 어휘 체계. 목판본·금속활자본·필사본 등 6개 유형 + 하위 개념.</rdfs:comment>
+  </skos:ConceptScheme>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/MokpanBon">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/EditionTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">목판본</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">木板本</skos:prefLabel>
+    <skos:altLabel xml:lang="zh">木版本</skos:altLabel>
+    <skos:altLabel xml:lang="ko">판각본</skos:altLabel>
+    <dcterms:source>한국민족문화대백과사전</dcterms:source>
+  </skos:Concept>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/BungakBon">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/EditionTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">번각본</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">飜刻本</skos:prefLabel>
+    <skos:altLabel xml:lang="ko">복각본</skos:altLabel>
+    <skos:broader rdf:resource="https://w3id.org/kodex/MokpanBon"/>
+    <dcterms:source>한국민족문화대백과사전</dcterms:source>
+  </skos:Concept>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/BojokBon">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/EditionTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">보각본</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">補刻本</skos:prefLabel>
+    <skos:broader rdf:resource="https://w3id.org/kodex/MokpanBon"/>
+    <dcterms:source>한국민족문화대백과사전</dcterms:source>
+  </skos:Concept>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/MokHwaljaBon">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/EditionTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">목활자본</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">木活字本</skos:prefLabel>
+    <dcterms:source>한국민족문화대백과사전</dcterms:source>
+  </skos:Concept>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/GeumsokhwaljaBon">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/EditionTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">금속활자본</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">金屬活字本</skos:prefLabel>
+    <skos:altLabel xml:lang="ko">주자본</skos:altLabel>
+    <dcterms:source>한국민족문화대백과사전</dcterms:source>
+  </skos:Concept>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/PilsaBon">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/EditionTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">필사본</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">筆寫本</skos:prefLabel>
+    <skos:altLabel xml:lang="ko">사본</skos:altLabel>
+    <skos:altLabel xml:lang="zh">寫本</skos:altLabel>
+    <dcterms:source>우리말샘</dcterms:source>
+  </skos:Concept>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/SinyeonHwaljaBon">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/EditionTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">신연활자본</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">新鉛活字本</skos:prefLabel>
+  </skos:Concept>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/SeokpanBon">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/EditionTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">석판본</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">石版本</skos:prefLabel>
+    <skos:altLabel xml:lang="ko">석인본</skos:altLabel>
+  </skos:Concept>
+
+  <!-- ─── 광곽 유형 (GwangwakTypeScheme) ─── -->
+
+  <skos:ConceptScheme rdf:about="https://w3id.org/kodex/GwangwakTypeScheme">
+    <rdfs:label xml:lang="ko">광곽 유형 통제 어휘</rdfs:label>
+    <rdfs:label xml:lang="en">Border Frame Type Controlled Vocabulary</rdfs:label>
+    <rdfs:comment xml:lang="ko">KORCIS 300 $b 코드 02 광곽 유형에 대응하는 통제 어휘.</rdfs:comment>
+  </skos:ConceptScheme>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/SajuDanbyeon">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/GwangwakTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">사주단변</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">四周單邊</skos:prefLabel>
+  </skos:Concept>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/SajuSsangbyeon">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/GwangwakTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">사주쌍변</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">四周雙邊</skos:prefLabel>
+  </skos:Concept>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/JwaWuSsangbyeon">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/GwangwakTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">좌우쌍변</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">左右雙邊</skos:prefLabel>
+  </skos:Concept>
+
+  <!-- ─── 어미 유형 (EomiTypeScheme) ─── -->
+
+  <skos:ConceptScheme rdf:about="https://w3id.org/kodex/EomiTypeScheme">
+    <rdfs:label xml:lang="ko">어미 유형 통제 어휘</rdfs:label>
+    <rdfs:label xml:lang="en">Fish-tail Ornament Type Controlled Vocabulary</rdfs:label>
+    <rdfs:comment xml:lang="ko">KORCIS 300 $b 코드 08 어미 유형에 대응하는 통제 어휘.</rdfs:comment>
+  </skos:ConceptScheme>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/SangHaHyangHaekEomi">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/EomiTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">상하향흑어미</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">上下向黑魚尾</skos:prefLabel>
+  </skos:Concept>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/SangHwaMunEomi">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/EomiTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">상화문어미</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">上花紋魚尾</skos:prefLabel>
+  </skos:Concept>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/SangHaHwaMunEomi">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/EomiTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">상하화문어미</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">上下花紋魚尾</skos:prefLabel>
+  </skos:Concept>
+
+  <!-- ─── 판구 유형 (PangguTypeScheme) ─── -->
+
+  <skos:ConceptScheme rdf:about="https://w3id.org/kodex/PangguTypeScheme">
+    <rdfs:label xml:lang="ko">판구 유형 통제 어휘</rdfs:label>
+    <rdfs:label xml:lang="en">Page Border Type Controlled Vocabulary</rdfs:label>
+    <rdfs:comment xml:lang="ko">KORCIS 300 $b 코드 07 판구 유형에 대응하는 통제 어휘.</rdfs:comment>
+  </skos:ConceptScheme>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/SangHaHaekgu">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/PangguTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">상하흑구</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">上下黑口</skos:prefLabel>
+  </skos:Concept>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/SangHaSeggu">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/PangguTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">상하세구</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">上下細口</skos:prefLabel>
+  </skos:Concept>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/Baenggu">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/PangguTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">백구</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">白口</skos:prefLabel>
+  </skos:Concept>
+
+  <!-- ─── 역할 유형 (RoleTypeScheme) ─── -->
+
+  <skos:ConceptScheme rdf:about="https://w3id.org/kodex/RoleTypeScheme">
+    <rdfs:label xml:lang="ko">역할 유형 통제 어휘</rdfs:label>
+    <rdfs:label xml:lang="en">Role Type Controlled Vocabulary</rdfs:label>
+    <rdfs:comment xml:lang="ko">고문헌 관련 인물·기관의 역할 유형. MARC Relator 대응 항목과 KoDEX 확장 항목을 포함.</rdfs:comment>
+  </skos:ConceptScheme>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/Role_Author">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/RoleTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">저자</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">著者</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Author</skos:prefLabel>
+    <owl:sameAs rdf:resource="http://id.loc.gov/vocabulary/relators/aut"/>
+  </skos:Concept>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/Role_Editor">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/RoleTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">편자</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">編者</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Editor</skos:prefLabel>
+    <owl:sameAs rdf:resource="http://id.loc.gov/vocabulary/relators/edt"/>
+  </skos:Concept>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/Role_Annotator">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/RoleTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">주석자</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">註釋者</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Annotator</skos:prefLabel>
+    <owl:sameAs rdf:resource="http://id.loc.gov/vocabulary/relators/ann"/>
+  </skos:Concept>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/Role_Translator">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/RoleTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">역자</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">譯者</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Translator</skos:prefLabel>
+    <owl:sameAs rdf:resource="http://id.loc.gov/vocabulary/relators/trl"/>
+  </skos:Concept>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/Role_Copyist">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/RoleTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">필사자</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">筆寫者</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Copyist</skos:prefLabel>
+    <skos:note xml:lang="ko">MARC Relator에 대응 항목 없음. KoDEX 확장 정의.</skos:note>
+  </skos:Concept>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/Role_Collator">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/RoleTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">교감자</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">校勘者</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Collator</skos:prefLabel>
+    <skos:note xml:lang="ko">MARC Relator에 대응 항목 없음. KoDEX 확장 정의.</skos:note>
+  </skos:Concept>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/Role_Publisher">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/RoleTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">간행자</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">刊行者</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Publisher</skos:prefLabel>
+    <owl:sameAs rdf:resource="http://id.loc.gov/vocabulary/relators/pbl"/>
+  </skos:Concept>
+
+  <skos:Concept rdf:about="https://w3id.org/kodex/Role_WoodblockCarver">
+    <skos:inScheme rdf:resource="https://w3id.org/kodex/RoleTypeScheme"/>
+    <skos:prefLabel xml:lang="ko">판각자</skos:prefLabel>
+    <skos:prefLabel xml:lang="zh">板刻者</skos:prefLabel>
+    <skos:prefLabel xml:lang="en">Woodblock Carver</skos:prefLabel>
+    <skos:note xml:lang="ko">MARC Relator에 대응 항목 없음. KoDEX 확장 정의.</skos:note>
+  </skos:Concept>
+
+</rdf:RDF>
